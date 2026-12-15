@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Радар</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%234c8dff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2322c38e'/></svg>">
+  <script src="/public/js/theme-boot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/public/css/app.css">
+  <link rel="stylesheet" href="/public/css/login.css">
+</head>
+<body class="auth-page">
+  <a class="auth-home" href="/" data-role="back">← Вернуться на сайт</a>
+  <div class="auth-lang" data-role="lang-box"></div>
+  <main class="auth">
+    <div class="auth-brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="13" fill="none" stroke="url(#lg)" stroke-width="2.6"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/>
+        <path d="M16 16L26.5 9.5A13 13 0 0 0 16 3z" fill="url(#lg)" opacity=".35"/><circle cx="16" cy="16" r="2.6" fill="var(--accent2)"/><circle cx="22" cy="10.5" r="1.8" fill="var(--up)"/></svg>
+      <span>Радар</span></div>
+    <p class="auth-sub">Скринер криптовалютных фьючерсов: уровни, формации, плотности и сделки по сигналам</p>
+
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" data-role="tabs">
+        <button type="button" role="tab" data-mode="login">Вход</button>
+        <button type="button" role="tab" data-mode="register">Регистрация</button>
+      </div>
+      <p class="auth-note" data-role="note" hidden></p>
+
+      <!-- Вход -->
+      <form data-step="login" novalidate hidden>
+        <label class="auth-field">Логин или почта
+          <input type="text" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <label class="auth-field">Пароль
+          <span class="pass-wrap">
+            <input type="password" name="password" autocomplete="current-password" maxlength="200" required>
+            <button type="button" class="pass-eye" data-role="eye" title="Показать пароль" aria-label="Показать пароль">👁</button>
+          </span>
+        </label>
+        <p class="auth-links"><a href="#" data-go="forgot">Забыли пароль?</a></p>
+        <p class="auth-error" role="alert"></p>
+        <button class="btn auth-submit" type="submit">Войти</button>
+      </form>
+
+      <!-- Регистрация: почта, логин, пароль дважды → код на почту -->
+      <form data-step="register" novalidate hidden>
+        <label class="auth-field">Почта
+          <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <label class="auth-field">Логин
+          <input type="text" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required>
+        </label>
+        <label class="auth-field">Пароль
+          <span class="pass-wrap">
+            <input type="password" name="password" autocomplete="new-password" maxlength="200" required>
+            <button type="button" class="pass-eye" data-role="eye" title="Показать пароль" aria-label="Показать пароль">👁</button>
+          </span>
+        </label>
+        <label class="auth-field">Повторите пароль
+          <input type="password" name="password2" autocomplete="new-password" maxlength="200" required>
+        </label>
+        <p class="auth-hint">Логин — латинские буквы, цифры, точка, дефис или подчёркивание (3–32 символа). Пароль — не короче 8 символов. На почту придёт код подтверждения.</p>
+        <p class="auth-error" role="alert"></p>
+        <button class="btn auth-submit" type="submit" data-role="reg-submit">Получить код на почту</button>
+      </form>
+
+      <!-- Код из письма: подтверждение регистрации или новый пароль -->
+      <form data-step="code" novalidate hidden>
+        <p class="auth-text" data-role="code-text"></p>
+        <label class="auth-field">Код из письма
+          <input type="text" name="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        </label>
+        <div data-role="reset-fields" hidden>
+          <label class="auth-field">Новый пароль
+            <span class="pass-wrap">
+              <input type="password" name="password" autocomplete="new-password" maxlength="200">
+              <button type="button" class="pass-eye" data-role="eye" title="Показать пароль" aria-label="Показать пароль">👁</button>
+            </span>
+          </label>
+          <label class="auth-field">Повторите новый пароль
+            <input type="password" name="password2" autocomplete="new-password" maxlength="200">
+          </label>
+        </div>
+        <p class="auth-error" role="alert"></p>
+        <button class="btn auth-submit" type="submit" data-role="code-submit">Подтвердить</button>
+        <p class="auth-links">
+          <a href="#" data-act="resend">Отправить код ещё раз</a> <span class="muted" data-role="resend-wait"></span>
+          · <a href="#" data-act="back">Изменить почту</a>
+        </p>
+        <p class="auth-hint">Письма нет? Проверьте папку «Спам» и правильность адреса.</p>
+      </form>
+
+      <!-- Забыли пароль -->
+      <form data-step="forgot" novalidate hidden>
+        <p class="auth-text">Укажите почту вашего аккаунта — пришлём код, чтобы задать новый пароль.</p>
+        <label class="auth-field">Почта
+          <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <p class="auth-error" role="alert"></p>
+        <button class="btn auth-submit" type="submit">Получить код</button>
+        <p class="auth-links"><a href="#" data-go="login">← Назад ко входу</a></p>
+      </form>
+
+      <!-- Вход через Telegram: подтверждение в боте -->
+      <div data-step="telegram" hidden>
+        <p class="auth-text">Откройте Telegram: бот <b data-role="tg-bot" translate="no"></b> попросит подтвердить вход. Нажмите в нём «Start», затем «Подтвердить вход».</p>
+        <a class="btn auth-submit tg-btn" data-role="tg-open" href="#" target="_blank" rel="noopener">Открыть Telegram</a>
+        <p class="auth-wait" data-role="tg-status">Ждём подтверждения…</p>
+        <p class="auth-error" role="alert"></p>
+        <p class="auth-links"><a href="#" data-go="login">Отмена</a></p>
+      </div>
+
+      <div class="auth-social" data-role="social" hidden>
+        <div class="auth-or"><span>или</span></div>
+        <a class="btn ghost social-btn" data-role="google" href="#" hidden><span class="g-logo">G</span> Войти через Google</a>
+        <button type="button" class="btn ghost social-btn" data-role="telegram" hidden><span class="tg-logo">✈</span> Войти через Telegram</button>
+        <p class="auth-hint center" data-role="social-hint" hidden>Если аккаунта ещё нет, он будет создан.</p>
+      </div>
+    </div>
+
+    <p class="auth-foot">Не является инвестиционной рекомендацией. Данные: публичный API Binance Futures.</p>
+  </main>
+  <script type="module" src="/public/js/login.js"></script>
+</body>
+</html>

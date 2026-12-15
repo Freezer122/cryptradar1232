@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Радар — скринер криптовалют</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%234c8dff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2322c38e'/></svg>">
+  <script src="/public/js/theme-boot.js"></script>
+  <!-- Шрифты Inter и Manrope (Google Fonts); без интернета страница покажет системный шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/public/css/app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#coins">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="13" fill="none" stroke="url(#lg)" stroke-width="2.6"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="url(#lg)" stroke-width="1.6" opacity=".55"/>
+        <path d="M16 16L26.5 9.5A13 13 0 0 0 16 3z" fill="url(#lg)" opacity=".35"/><circle cx="16" cy="16" r="2.6" fill="var(--accent2)"/><circle cx="22" cy="10.5" r="1.8" fill="var(--up)"/></svg>
+      <span>Радар</span></a>
+    <nav class="tabs" id="tabs">
+      <button data-view="coins"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg><span>Монеты</span></button>
+      <button data-view="screener"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/></svg><span>Скринер</span></button>
+      <button data-view="grid"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Сетка</span></button>
+      <button data-view="formations" hidden><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Сигналы</span></button>
+      <button data-view="densities"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><circle cx="16.5" cy="8.5" r="3"/><circle cx="17" cy="17" r="2"/></svg><span>Плотности</span></button>
+      <button data-view="plans" data-role="plans-tab" hidden><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/></svg><span>Тариф</span><small data-role="plan-badge"></small></button>
+      <button data-view="settings"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Настройки</span></button>
+      <button data-view="admin" data-role="admin-tab" hidden><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Админ</span><small data-role="admin-badge"></small></button>
+    </nav>
+    <div class="status" id="status"><span class="dot"></span><span class="status-text">Подключение…</span></div>
+    <div class="user-box" id="user-box" hidden>
+      <button class="hd-btn bell" data-role="bell" title="Уведомления и мои алерты"></button>
+      <button class="hd-btn" data-role="hotkeys-btn" title="Горячие клавиши"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 10h1M9.5 10h1M13 10h1M16.5 10h1M6 13.5h1M17 13.5h1M9 13.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button class="hd-btn" data-role="theme-btn" title="Тема оформления"></button>
+      <span data-role="lang-box"></span>
+      <span class="guest-box" data-role="guest-box" hidden><button class="btn ghost small" data-auth="login">Войти</button><button class="btn small" data-auth="register">Регистрация</button></span>
+      <button class="user-chip" data-role="user-chip" data-view="account" title="Кабинет">
+        <span class="avatar" translate="no"></span><span class="chip-text"><span class="chip-name" translate="no"></span><span class="chip-lvl"></span></span></button>
+    </div>
+  </header>
+
+  <main id="views">
+    <!-- Монеты: список + график + панель справа -->
+    <section class="view view-coins" data-view="coins">
+      <aside class="panel list-panel">
+        <div class="list-tools">
+          <input type="search" class="search" placeholder="Поиск монеты  ( / )" data-role="search">
+          <button class="icon-btn" data-role="fav-only" title="Только избранные">★</button>
+        </div>
+        <div class="table-wrap" data-role="table"></div>
+        <div class="coin-info" data-role="info"></div>
+      </aside>
+      <section class="chart-panel">
+        <div class="chart-toolbar">
+          <div class="sym-title" data-role="sym-title">—</div>
+          <div class="seg" data-role="tfs"></div>
+          <div class="seg toggles" data-role="toggles"></div>
+          <details class="lvl-help">
+            <summary title="Как радар рисует уровни">? Как читать уровни</summary>
+            <div class="lvl-pop">
+              <b>Откуда берутся уровни</b>
+              <ol>
+                <li>Радар находит на последних 300 свечах развороты — локальные максимумы и минимумы (точки на линиях).</li>
+                <li>Развороты, которые лежат почти на одной цене (в пределах ~⅓ среднего размаха свечи), склеиваются в один уровень.</li>
+                <li>Уровень сильнее, если касаний больше, после разворота цена уходила далеко, касания свежие и уровень сменил роль
+                  (был сопротивлением — стал поддержкой). Если свечи часто пробивают его телом — он отбрасывается.</li>
+                <li>На графике — только по 3 ближайших сильных уровня сверху и снизу. Линия начинается с первого касания.</li>
+              </ol>
+              <p><b>Хаи и лои</b> (кнопка «Хаи/лои»): тонкие серые линии с подписью «цена ТФ» начинаются у разворота и идут вправо —
+                это максимумы, выше которых цена с тех пор не поднималась, и минимумы, ниже которых не опускалась. Показаны ближайшие к цене
+                и самый дальний. Голубой пунктир — <b>хай и лой дня</b>: максимум и минимум текущих суток (по UTC, как дневная свеча биржи).</p>
+              <p><b>Подписи на шкале:</b> «1ч · 3 кас.» — уровень найден на часовом графике, цена разворачивалась от него 3 раза
+                (эти развороты — точки на линии). Ярче линия — сильнее уровень. Пунктир — уровни старшего ТФ (кнопка «Старший ТФ»).</p>
+              <p><b>Наклонные</b> (фиолетовые): линия через два разворота, между которыми цена ни разу не заходила за неё даже хвостом,
+                и не меньше 3 касаний. Когда свеча закрывается за линией или глубоко прокалывает её, линия считается пробитой:
+                несколько свечей она видна бледным пунктиром, потом исчезает, а новая строится по свежим разворотам.</p>
+              <p class="muted">Уровни пересчитываются при закрытии каждой свечи и строятся только по уже закрытым свечам — так же их видит детектор сигналов.
+                Это наш собственный алгоритм; у других скринеров уровни могут отличаться.</p>
+            </div>
+          </details>
+          <div class="hint">Алерт: наведите на цену и нажмите «🔔+» справа · горячие клавиши — ⌨ в шапке</div>
+        </div>
+        <div class="chart-row">
+          <div class="draw-tools" data-role="draw-tools"></div>
+          <div class="chart-box" data-role="chart"></div>
+        </div>
+      </section>
+      <aside class="panel side-panel">
+        <div class="side-tabs" data-role="side-tabs">
+          <button data-side="book">Стакан</button>
+          <button data-side="dens">Плотности</button>
+          <button data-side="forms">Формации</button>
+          <button data-side="alerts">Алерты</button>
+        </div>
+        <div class="side-body" data-role="side-body"></div>
+      </aside>
+    </section>
+
+    <!-- Скринер на весь экран -->
+    <section class="view view-screener" data-view="screener">
+      <div class="screener-tools">
+        <input type="search" class="search" placeholder="Поиск монеты" data-role="search">
+        <label>Объём 24ч от <select data-role="minvol">
+          <option value="0">любой</option><option value="5e6">5M$</option><option value="20e6">20M$</option>
+          <option value="50e6">50M$</option><option value="100e6">100M$</option><option value="500e6">500M$</option>
+        </select></label>
+        <button class="btn ghost" data-role="fav-only">★ Избранные</button>
+        <span class="muted">Клик по строке — открыть график. Колонки и подсветку можно настроить в «Настройках».</span>
+      </div>
+      <div class="table-wrap" data-role="table"></div>
+    </section>
+
+    <!-- Сетка графиков: рабочие пространства слева, общий таймфрейм, размер сетки и вид — справа -->
+    <section class="view view-grid" data-view="grid">
+      <div class="grid-tools">
+        <div class="ws-tabs" data-role="ws-tabs"></div>
+        <button class="icon-btn tiny" data-role="ws-add" title="Новое рабочее пространство: биржа, фильтры, избранное, формации">+</button>
+        <span class="gt-sp"></span>
+        <input type="search" class="search tiny" data-role="grid-search" placeholder="Найти монету">
+        <div class="seg tiny" data-role="grid-tf" title="Таймфрейм для всех монет"></div>
+        <select class="tiny" data-role="grid-size" title="Сколько графиков на экране (столбцы × строки)"></select>
+        <button class="icon-btn tiny" data-role="grid-compact" title="Компактный режим: без таймфреймов и цифр у каждой монеты"></button>
+        <button class="icon-btn tiny" data-role="grid-refresh" title="Обновить подборку (пересортировать по свежим данным)"></button>
+      </div>
+      <div class="grid-box" data-role="grid"></div>
+    </section>
+
+    <!-- Сигналы и сделки -->
+    <section class="view view-formations" data-view="formations">
+      <div class="panel sig-summary" data-role="summary"></div>
+      <div class="forms-main">
+        <section class="panel trades-panel">
+          <div class="trades-head"><div class="seg ttabs" data-role="tabs"></div><div class="sig-filters" data-role="filters"></div></div>
+          <div class="trades-body" data-role="body"></div>
+        </section>
+        <section class="chart-panel">
+          <div class="chart-toolbar"><div class="sym-title" data-role="f-title">Выберите сделку в списке слева — здесь будет график с входом, стопом и тейками</div></div>
+          <div class="chart-box" data-role="f-chart"></div>
+          <div class="f-desc" data-role="f-desc"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Карта плотностей -->
+    <section class="view view-densities" data-view="densities">
+      <div class="dens-tools">
+        <label>Размер от <select data-role="d-min">
+          <option value="100000">100K$</option><option value="250000">250K$</option><option value="500000" selected>500K$</option>
+          <option value="1000000">1M$</option><option value="3000000">3M$</option>
+        </select></label>
+        <label>Дистанция до <select data-role="d-dist">
+          <option value="0.5">0.5%</option><option value="1">1%</option><option value="2" selected>2%</option><option value="3">3%</option>
+        </select></label>
+        <label><input type="checkbox" data-role="d-nobig"> без BTC и ETH</label>
+        <span class="muted">Слева — заявки на покупку, справа — на продажу. Чем ближе к центру, тем ближе к цене. Размер пузыря — время разъедания.</span>
+      </div>
+      <div class="dens-main">
+        <div class="panel dens-map"><canvas data-role="d-canvas"></canvas><div class="tooltip" data-role="d-tip"></div></div>
+        <div class="panel dens-table table-wrap" data-role="d-table"></div>
+      </div>
+    </section>
+
+    <!-- Настройки -->
+    <section class="view view-settings" data-view="settings">
+      <div class="settings" data-role="settings"></div>
+    </section>
+
+    <!-- Тариф: период, способ оплаты, промокод, сравнение -->
+    <section class="view view-plans" data-view="plans"><div class="plans" data-role="plans"></div></section>
+
+    <!-- Кабинет: профиль, безопасность, Telegram, подписка, партнёрская программа -->
+    <section class="view view-account" data-view="account"><div class="account" data-role="account"></div></section>
+
+    <!-- Админ: пользователи, тарифы, промокоды, партнёры, безопасность, ключи (только администратор) -->
+    <section class="view view-admin" data-view="admin">
+      <div class="admin" data-role="admin"></div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+  <footer class="foot">Радар — аналитический инструмент для личного использования. Не является инвестиционной рекомендацией. Данные: публичный API Binance Futures. Графики: TradingView Lightweight Charts™, Copyright © TradingView, Inc., <a href="https://www.tradingview.com/" target="_blank" rel="noopener">tradingview.com</a>.</footer>
+
+  <script src="/vendor/lwc.js"></script>
+  <script type="module" src="/public/js/app.js"></script>
+</body>
+</html>

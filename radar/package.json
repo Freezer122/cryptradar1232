@@ -1,0 +1,13 @@
+{
+  "name": "radar-screener",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Личный скринер криптовалют: автоуровни, наклонные, плотности, формации",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "lightweight-charts": "^5.4.0"
+  }
+}

@@ -1,0 +1,23 @@
+# Служба systemd: радар запускается вместе с сервером и перезапускается, если упал.
+# Ставится скриптом deploy/setup.sh в /etc/systemd/system/radar.service.
+[Unit]
+Description=Radar crypto screener
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=radar
+WorkingDirectory=/opt/radar
+Environment=PORT=3777
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+# По SIGTERM радар дописывает журнал сделок на диск и выходит.
+KillSignal=SIGTERM
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
