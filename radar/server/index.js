@@ -789,7 +789,7 @@ server.on('error', (e) => {
   } else throw e;
 });
 
-server.listen(PORT, '0.0.0.0', async () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', async () => {
   console.log(`\n  Радар запущен: http://localhost:${PORT}\n  (окно не закрывайте — пока оно открыто, скринер работает)\n`);
   if (process.argv.includes('--open')) exec(process.platform === 'win32' ? `start "" http://localhost:${PORT}` : `open http://localhost:${PORT}`);
   bot.start(); // бот работает и без связи с Binance: вход через Telegram не должен зависеть от биржи
